@@ -3,6 +3,7 @@
 #include <string.h>
 #include "fila.h"
 
+//Inizializar a fila
 Fila *criarFila(void){
     Fila *fila = (Fila *)malloc(sizeof(Fila));
     
@@ -16,12 +17,12 @@ Fila *criarFila(void){
     return fila;
 }
 
-
+//Deixa a fila vazia
 bool filaVazia(const Fila *fila){
     return (fila == NULL || fila->inicio == NULL);
 }
 
-
+//Adiciona os elementos na fila
 bool enfileirarFila(Fila *fila, int matricula, const char *nome){
     if(fila == NULL){
         return false;
@@ -48,7 +49,7 @@ bool enfileirarFila(Fila *fila, int matricula, const char *nome){
     return true;
 }
 
-
+//Remove os elementos da fila
 bool desenfileirarFila(Fila *fila, int *matriculaRemovida, char *nomeRemovido){
     if(filaVazia(fila)){
         return false;
@@ -75,7 +76,7 @@ bool desenfileirarFila(Fila *fila, int *matriculaRemovida, char *nomeRemovido){
     return true;
 }
 
-
+//Consulta o elemento da fila, sem remove-lo
 bool consultarPrimeiro(const Fila *fila, int *matricula, char *nome){
     if(filaVazia(fila) || matricula == NULL || nome == NULL){
         return false;
@@ -86,7 +87,7 @@ bool consultarPrimeiro(const Fila *fila, int *matricula, char *nome){
     return true;
 }
 
-
+//Cancela um elemento a partir da matrícula
 bool cancelarReserva(Fila *fila, int matricula){
     if(filaVazia(fila)){
         printf("Fila vazia.\n");
@@ -122,7 +123,7 @@ bool cancelarReserva(Fila *fila, int matricula){
     return false;
 }
 
-
+//Mostra a fila na tela
 void imprimirFila(const Fila *fila){
     if(filaVazia(fila)){
         printf("Fila vazia.\n");
@@ -139,7 +140,7 @@ void imprimirFila(const Fila *fila){
     printf("<- Fim");
 }
 
-
+//Libera a memória da fila
 void destruirFila(Fila *fila){
     if(fila == NULL){
         return;

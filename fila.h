@@ -17,28 +17,22 @@ typedef struct Fila{
     int tamanho;
 } Fila;
 
-//Inizializar a fila
+//Funções da fila
+
 Fila *criarFila(void);
 
-//Deixa a fila vazia
 bool filaVazia(const Fila *fila);
 
-//Adiciona os elementos na fila
 bool enfileirarFila(Fila *fila, int matricula, const char *nome);
 
-//Remove os elementos da fila
 bool desenfileirarFila(Fila *fila, int *matriculaRemovida, char *nomeRemovido);
 
-//Consulta o elemento da fila, sem remove-lo
 bool consultarPrimeiro(const Fila *fila, int *matricula, char *nome);
 
-//Cancela um elemento a partir da matrícula
 bool cancelarReserva(Fila *fila, int matricula);
 
-//Mostra a fila na tela
 void imprimirFila(const Fila *fila);
 
-//Libera a memória da fila
 void destruirFila(Fila *fila);
 
 #endif
